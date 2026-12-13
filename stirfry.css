@@ -1,0 +1,346 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&display=swap");
+
+/*
+Stylesheet for Divine Mind Fragment Theatre by Jim Andrews.
+Christmas 2014, Burnaby BC Canada.
+*/
+
+html, body {
+	margin: 0;
+	padding: 0;
+	height: 100%;
+}
+
+body {
+	color: #000000;
+	background-color: #ffffff;
+	font-size: 100%;
+}
+
+@font-face {
+  font-family: "athelas";
+  src: url("Athelas-Regular.ttf") format("truetype");
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "shapiro welter";
+  src: url("OGJ\ Type\ Design\ -\ Shapiro\ Pro\ 44\ Welter.ttf") format("truetype");
+  font-style: normal;
+}
+
+#container {
+	/* Flexbox centers #maintext vertically with equal space above and below */
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+	min-height: 100vh;
+	min-height: 100dvh;
+	padding: 5vh 0;
+	box-sizing: border-box;
+	background-color: #ffffff;
+}
+
+#maintext {
+	/* Centered book-page column container */
+	position: relative;
+	width: min(64rem, 72vw);
+	margin: 0 auto;
+	font-family: "athelas", Georgia, serif;
+	font-size: 120%;
+	line-height: 1.3;
+}
+
+/* Each passage is a block with NO vertical gap between them (touching vertically like site_landing 2),
+   never overlapping, while changing column widths and aligning either left or right. */
+.passage0, .passage1, .passage2 {
+	display: block;
+	margin-top: 0;
+	margin-bottom: 0;
+	padding: 0;
+	text-align: justify;
+	text-indent: 0;
+	hyphens: auto;
+	-webkit-hyphens: auto;
+	color: #000000;
+	font-family: "athelas", Georgia, serif;
+}
+
+/* Changing column widths matching site_landing 2:
+   passage0 (A) = wide column (90%)
+   passage1 (B) = medium column (75%), left or right
+   passage2 (C) = narrow column (55%), left or right */
+.passage0 {
+	width: 90%;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.passage1 {
+	width: 75%;
+}
+
+.passage2 {
+	width: 55%;
+}
+
+.align-left {
+	margin-left: 0;
+	margin-right: auto;
+}
+
+.align-right {
+	margin-left: auto;
+	margin-right: 0;
+}
+
+@media (max-width: 720px) {
+	/* For mobile phones: wider page block, columns less narrow. */
+	#maintext {
+		width: 92vw;
+		font-size: 90%;
+	}
+	.passage0 { width: 100%; }
+	.passage1 { width: 85%; }
+	.passage2 { width: 75%; }
+}
+
+#aboutBtn {
+	z-index: 10;
+	position: fixed;
+	right: 3%;
+	top: 3%;
+}
+
+#links {
+	z-index: 10;
+	position: fixed;
+	right: 3%;
+	bottom: 3%;
+	text-align: center;
+}
+
+.stir-btn {
+	font-family: "Webdings", sans-serif;
+	font-size: 1.70em;
+	line-height: 1;
+	width: 38px;
+	height: 38px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #222222;
+	background-color: #ffffff;
+	border: 1px solid #ffffff;
+	padding: 0;
+	cursor: pointer;
+}
+
+.stir-btn:hover {
+	color: #ff0000;
+	border-color: #ffffff;
+}
+
+/* Print / Save as PDF preservation */
+@media print {
+	html, body { overflow: hidden; }
+	* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	#aboutBtn, #aboutPanel, #links { display: none !important; }
+}
+
+.icon-hiero {
+	font-family: "Noto Sans Egyptian Hieroglyphs", serif;
+	font-size: 0.6 em;
+	line-height: 1;
+	vertical-align: baseline;
+}
+
+.icon-webdings {
+	font-family: "Webdings", sans-serif;
+	font-size: 0.8 em;
+	line-height: 1;
+	vertical-align: baseline;
+}
+
+.icon-wingdings {
+	font-family: "wingdings", sans-serif;
+	font-size: 0.95 em;
+	line-height: 1;
+	vertical-align: baseline;
+}
+
+/* Vertical labels (labels.js) */
+@media screen {
+	/* Room above and below so labels never run into the text */
+	#container { padding: 11rem 0; }
+}
+#labels {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none; /* never blocks stirring */
+}
+.vlabel {
+	position: absolute;
+	writing-mode: vertical-rl;
+	transform: rotate(180deg); /* reads bottom to top */
+	white-space: pre;
+	font-family: "shapiro welter", Helvetica, Arial, sans-serif;
+	line-height: 1.2;
+}
+.vlabel-top {
+	top: 15px;
+	font-size: 10.5px;
+	text-align: end;
+}
+.vlabel-bottom {
+	bottom: 22px;
+	font-size: 10.5px;
+	text-align: start;
+}
+@media print {
+	@page {
+		size: landscape;
+		margin: 0.8cm;
+	}
+	* {
+		-webkit-print-color-adjust: exact !important;
+		print-color-adjust: exact !important;
+	}
+	html, body {
+		width: 100% !important;
+		height: 100% !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		overflow: hidden !important;
+		background: #ffffff !important;
+	}
+	#container {
+		position: relative !important;
+		display: flex !important;
+		flex-direction: column !important;
+		justify-content: center !important;
+		align-items: center !important;
+		width: 100% !important;
+		height: 100vh !important;
+		min-height: 100vh !important;
+		padding: 0 !important;
+		box-sizing: border-box !important;
+		overflow: hidden !important;
+	}
+	#maintext {
+		position: relative !important;
+		width: calc(100% - 340px) !important;
+		max-width: 64rem !important;
+		margin: 0 auto !important;
+		font-family: "athelas", Georgia, serif !important;
+		font-size: 10.5pt !important;
+		line-height: 1.3 !important;
+	}
+	.passage0, .passage1, .passage2 {
+		display: block !important;
+		margin-top: 0 !important;
+		margin-bottom: 0 !important;
+		padding: 0 !important;
+		text-align: justify !important;
+		font-family: "athelas", Georgia, serif !important;
+	}
+	.passage0 {
+		width: 90% !important;
+		margin-left: auto !important;
+		margin-right: auto !important;
+	}
+	.passage1 {
+		width: 75% !important;
+	}
+	.passage2 {
+		width: 55% !important;
+	}
+	.align-left {
+		margin-left: 0 !important;
+		margin-right: auto !important;
+	}
+	.align-right {
+		margin-left: auto !important;
+		margin-right: 0 !important;
+	}
+	#labels {
+		display: block !important;
+		position: absolute !important;
+		inset: 0 !important;
+		overflow: visible !important;
+	}
+	#aboutBtn, #aboutPanel, #links, .stir-btn {
+		display: none !important;
+	}
+}
+
+/* About page, opened over the content by the (i) button */
+#aboutPanel {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	background-color: #ffffff;
+	z-index: 9; /* above the text and labels, below the buttons (10) */
+}
+
+#aboutPanel[hidden] {
+	display: none !important;
+}
+
+@media print {
+	#aboutPanel { display: none !important; }
+}
+
+
+/* About page */
+.about-page {
+	display: flex;
+	flex-direction: column;
+	justify-content: safe center;
+	align-items: stretch;
+	height: auto;
+	min-height: 100%;
+	overflow: auto;
+}
+.about-page .wrap {
+	width: 50vw;
+	margin-left: 22vw;
+	padding: 4vh 0;
+}
+.about-page .intro {
+	margin: 0 0 0% 12%;
+	font: 19px/1.3 "athelas", Georgia, serif;
+	text-align: justify;
+	hyphens: auto;
+}
+.about-page .push { float: left; width: 0; height: 5.2em; }
+.about-page .quote {
+	float: left;
+	clear: left;
+	width: 42%;
+	margin: 1% 2% 0 -13.8%;
+	font: 14px/1.3 "shapiro welter", Helvetica, Arial, sans-serif;
+	text-align: left;
+}
+.about-page .refs {
+	clear: both;
+	padding-top: 32px;
+	font: 12px/1.3 "shapiro welter", Helvetica, Arial, sans-serif;
+}
+
+.about-page .project {
+	margin-top: 12px;
+}
+
+@media (max-width: 720px) {
+	.about-page .wrap { width: 88vw; margin: 0 auto; padding-top: 5rem; }
+	.about-page .intro { margin: 0; }
+	.about-page .push { display: none; }
+	.about-page .quote { float: none; display: block; width: auto; margin: 1.5em 0; }
+}

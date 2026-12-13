@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- 
+This is a template file for making a stir fry.
+See http://vispo.com/StirFryTexts/about.html for more info.
+
+Jim Andrews, vispo.com
+-->
+<html lang="en">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<meta name="description" content="A stir fry of three texts on images: the poor image, slop, and an interview. Move the mouse over the text to stir.">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<title>The &#x29C9 is a Pipeline</title>
+		<link rel="stylesheet" href="stirfry.css" type="text/css">
+		<script src="jaUtils.js"></script>
+		<script src="stirfry.js"></script>
+		<script src="labels.js"></script>
+		<script src="print.js"></script>
+	</head>
+	<body>
+		<div id="container">
+
+			<button id="aboutBtn" class="stir-btn" onclick="toggleAbout()" title="About" aria-label="About"> <span id="aboutIcon" class="icon-webdings">¢</span></button>
+
+			<iframe id="aboutPanel" src="about.html" title="About" hidden></iframe>
+
+			<div id="maintext">
+			  <span id="j0" class="passage0" data-type="t" data-idnum="0">What then is truth? A mobile army of metaphors, metonyms, and anthropomorphisms – in short, a sum of human relations, which have been enhanced, transposed, and embellished poetically and rhetorically. </span>
+			  <span id="j1" class="passage1 align-right" data-type="t" data-idnum="1">Metabolic <span class="icon-hiero">&#x13080;</span> are visual material made by consuming billions of other <span class="icon-webdings">&#x004E;</span> to be broken down and absorbed by AI models via a gargantuan infrastructure that absorbs energy and water, and excretes media, atmospheric carbon, and other pollutants. If we consider all the forms of generative AI, including text, <span class="icon-hiero">&#x13080;</span>, code, and video, it is fundamentally metabolic media. </span>
+			  <span id="j2" class="passage1 align-left" data-type="t" data-idnum="2">It is a ghost of an <span class="icon-webdings">&#x004E;</span>, a preview, a thumbnail, an errant idea, an itinerant <span class="icon-hiero">&#x13080;</span> distributed for free, squeezed through slow digital connections, compressed, reproduced, ripped, remixed, as well as copied and pasted into other channels of distribution. </span>
+			  <span id="j3" class="passage2 align-left" data-type="t" data-idnum="3">The AI slop aesthetic is more than a technical artifact or cultural curiosity. It’s the consumer-facing product of computational capitalism — created by transforming human culture into a standing reserve of data. </span>
+			  <span id="j4" class="passage0" data-type="t" data-idnum="4">Fact and fiction, in English, would be the two things to juxtapose: a fact is true and a fiction is not. But there’s a weird way in which both words refer to similar sorts of words refer to similar sorts of concerns in terms of their origins and etymology: they’re both practices. </span>
+			</div> <!-- end of maintext -->
+			
+			<div id="links">
+				<button id="printBtn" class="stir-btn" onclick="window.print()" title="Print or Save as PDF" aria-label="Print">
+					<span class="icon-wingdings">4</span>
+				</button>
+			</div>
+		</div> 
+		<script>
+	function toggleAbout() {
+		var panel = document.getElementById("aboutPanel");
+		var button = document.getElementById("aboutBtn");
+		panel.hidden = !panel.hidden;
+
+		var open = !panel.hidden;
+		document.getElementById("aboutIcon").textContent = open ? "£" : "¢";
+		button.title = open ? "Close" : "About";
+		button.setAttribute("aria-label", button.title);
+	}
+</script>
+	</body>
+</html>
